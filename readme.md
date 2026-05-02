@@ -40,17 +40,55 @@ A função `categorizar_idade` utiliza a estrutura de *pattern matching* para se
 
 ## ⚙️ Como Executar
 
-Para rodar este script localmente para testes (sem AWS Glue nativo), você precisará do Spark instalado ou de um ambiente Docker com as bibliotecas do Glue.
+### Opção 1: Usando Docker Compose
 
-1. **Configuração do Ambiente**:
-   * Certifique-se de estar usando uma versão do Python compatível com o Spark/Glue selecionado.
-   * Instale as dependências necessárias via `pip`.
+Este projeto já traz um `docker-compose.yml` para subir um container com o ambiente AWS Glue / PySpark.
 
-2. **Execução**:
+1. Confirme que as variáveis de ambiente necessárias estão definidas ou use um arquivo `.env` com:
+   * `HOME` = caminho do seu diretório home
+   * `WORKSPACE_LOCATION` = caminho até o diretório `scripts`
+   * `PROFILE_NAME` = nome do profile aws
+
+2. Suba o container:
 
    ```bash
-   python job.py --JOB_NAME "meu-estudo-glue"
+   docker compose up -d
    ```
+
+3. Abra um shell no container:
+
+   ```bash
+   docker compose exec glue_pyspark bash
+   ```
+
+4. Execute o job dentro do container:
+
+   ```bash
+   python /home/hadoop/workspace/src/job.py --JOB_NAME "meu-estudo-glue"
+   ```
+
+> O volume do projeto é montado em `/home/hadoop/workspace/`, então o script `job.py` fica disponível nesse caminho.
+
+### Opção 2: Usando VS Code com Dev Containers
+
+Se você usar o VS Code com um Dev Container, pode trabalhar no mesmo ambiente isolado e ligado ao Docker:
+
+1. Abra o repositório no VS Code.
+2. Configure ou use a extensão `Remote - Containers` / `Dev Containers`.
+3. Crie um container usando o `docker-compose.yml` existente ou um arquivo de definição de Dev Container que aponte para o serviço `glue_pyspark`.
+4. Dentro do Dev Container, execute:
+
+   ```bash
+   python /home/hadoop/workspace/src/job.py --JOB_NAME "meu-estudo-glue"
+   ```
+
+### Opção 3: Execução local rápida
+
+Se preferir testar sem Docker, basta ter um ambiente Python e Spark compatível instalado:
+
+```bash
+python job.py --JOB_NAME "meu-estudo-glue"
+```
 
 ## 📊 Exemplo de Saída
 
@@ -67,4 +105,5 @@ Ao executar o script, o DataFrame transformado terá a seguinte estrutura:
 ```
 
 ---
+
 > **Nota de Estudo**: Como o projeto utiliza Spark SQL e UDFs, uma evolução natural seria explorar o uso de `when/otherwise` do `pyspark.sql.functions` para performance superior em grandes volumes de dados, evitando a serialização de funções Python.
