@@ -1,0 +1,15 @@
+services:
+  glue_pyspark:
+    image: public.ecr.aws/glue/aws-glue-libs:5
+    command: pyspark
+    volumes:
+      - ${HOME}/.aws:/home/hadoop/.aws
+      - ${WORKSPACE_LOCATION}:/home/hadoop/workspace/
+    environment:
+      AWS_PROFILE: ${PROFILE_NAME}
+    stdin_open: true
+    tty: true
+
+# HOME: /home/gustavo
+# WORKSPACE_LOCATION: /home/gustavo/Workspace/glue-example/scripts
+# PROFILE_NAME: default

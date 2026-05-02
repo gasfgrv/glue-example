@@ -1,11 +1,11 @@
 import sys
 
 from awsglue.context import GlueContext
-from awsglue.gluetypes import StringType
 from awsglue.job import Job
-from awsglue.utils import getResolvedOptions
+from awsglue.utils import getResolvedOptions, GlueArgumentError
 from pyspark import SparkContext
 from pyspark.sql.functions import udf, col
+from pyspark.sql.types import StringType
 
 
 def categorizar_idade(idade):
@@ -47,7 +47,10 @@ def transformar_dataframe(df, spark):
 
 
 def main():
-    args = getResolvedOptions(sys.argv, ["JOB_NAME"])
+    try:
+        args = getResolvedOptions(sys.argv, ["JOB_NAME"])
+    except GlueArgumentError:
+        args = {"JOB_NAME": "local_glue_job"}
 
     sc = SparkContext()
     glue_context = GlueContext(sc)
