@@ -1,2 +1,13 @@
-.idea/
+# Ambiente virtual
 .venv/
+
+# Arquivos de configuração de IDEs
+.idea/
+.vscode/
+
+# pyenv
+.python-version
+
+# pytest
+.pytest_cache/
+__pycache__/

@@ -1,4 +1,5 @@
 awsglue3-local==1.0.0
 py4j==0.10.9
-pyspark==3.0.3
+pyspark==4.1.1
 pyspark-stubs==3.0.0.post3
+pytest==9.0.3
