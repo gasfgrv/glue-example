@@ -9,7 +9,3 @@ services:
       AWS_PROFILE: ${PROFILE_NAME}
     stdin_open: true
     tty: true
-
-# HOME: /home/gustavo
-# WORKSPACE_LOCATION: /home/gustavo/Workspace/glue-example/scripts
-# PROFILE_NAME: default

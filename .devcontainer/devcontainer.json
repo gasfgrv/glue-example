@@ -1,0 +1,22 @@
+{
+    "name": "AWS Glue 5 Dev Container",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "glue_pyspark",
+    "workspaceFolder": "/home/hadoop/workspace",
+    "remoteUser": "hadoop",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter"
+            ],
+            "configurations": {
+                "python.defaultInterpreterPath": "/usr/bin/python3.11",
+                "python.analysis.extraPaths": [
+                    "/usr/lib/spark/python/lib/py4j-0.10.9.7-src.zip:/usr/lib/spark/python/:/usr/lib/spark/python/lib/",
+                ]
+            }
+        }
+    },
+    "postCreateCommand": "python --version"
+}
