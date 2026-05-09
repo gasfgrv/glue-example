@@ -1,10 +1,9 @@
 awsglue3-local==1.0.0
-colorama==0.4.6
+findspark==2.0.1
 iniconfig==2.3.0
 packaging==26.2
 pluggy==1.6.0
-py4j==0.10.9
-Pygments==2.20.0
-pyspark==3.0.3
-pyspark-stubs==3.0.0.post3
+py4j==0.10.9.9
+pygments==2.20.0
+pyspark==4.1.1
 pytest==9.0.3
